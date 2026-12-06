@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --espresso: #1a0f0a;
+  --espresso-elevated: #23150e;
+  --crema: #f3e6d3;
+  --crema-muted: rgba(243, 230, 211, 0.78);
+  --caramel: #d98e32;
+  --berry: #e4572e;
+  --border-hairline: rgba(243, 230, 211, 0.14);
+  --ease-pour: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--espresso);
+  color: var(--crema);
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--espresso);
+  color: var(--crema);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Кастомный курсор активен только на устройствах с точным указателем */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Оформление системных поверхностей браузера в палитре кофейни */
+::selection {
+  background-color: var(--caramel);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--espresso);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 230, 211, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--caramel);
+}
+
+/* Стеклянные поверхности с нейтральной глубокой тенью без цветного ореола */
+.glass-nav {
+  background: rgba(26, 15, 10, 0.72);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 18px 40px -12px rgba(8, 3, 2, 0.78);
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(40, 24, 17, 0.92) 0%,
+    rgba(24, 14, 9, 0.96) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 24px 56px -16px rgba(6, 2, 1, 0.85);
+}
+
+/* Аналоговая зернистая плёнка поверх всей сцены */
+.film-grain {
+  position: fixed;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(10) infinite;
+}
+
+@keyframes grainShift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-4%, -5%, 0);
+  }
+  50% {
+    transform: translate3d(5%, -3%, 0);
+  }
+  75% {
+    transform: translate3d(-5%, 4%, 0);
+  }
+}
+
+/* Плавное падение зёрен с экспоненциальным замедлением */
+@keyframes beanDrop {
+  0% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 210px, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+.animate-bean-drop {
+  animation: beanDrop 1.2s var(--ease-pour) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* При reduced-motion сохраняем понятные быстрые переходы состояний без декоративного движения */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .animate-bean-drop {
+    animation: none;
+  }
+}
